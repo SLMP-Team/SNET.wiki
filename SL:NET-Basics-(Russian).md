@@ -97,3 +97,16 @@ while true do
   client:check_updates()
 end
 ```
+
+Также стоит взять на заметку данный способ проверки подключения к серверу.
+
+```lua
+local connection_status = client.status
+if connection_status == SLNET_CONNECTED then
+  print('You are connected!')
+elseif connection_status == SLNET_CONNECTING then
+  print('You are connecting...')
+else
+  print('You are disconnected!')
+end
+```
